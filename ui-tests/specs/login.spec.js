@@ -1,23 +1,17 @@
-﻿describe('Signup / Login page (https://automationexercise.com/login)', () => {
-    beforeEach(async () => {
-        await browser.maximizeWindow();
-        await browser.url('/');
-        const loginLink = await $('//header//a[@href="/login"]');
-        await loginLink.click();
-    });
+﻿const LoginPage = require('../pages/LoginPage')
 
-    it('should show error message when logging in with invalid credentials', async () => {
-        await expect(browser).toHaveUrl('https://automationexercise.com/login');
+describe('Signup / Login page (https://automationexercise.com/login)', () => {
+  beforeEach(async () => {
+    await browser.maximizeWindow()
+    await LoginPage.open('/')
+    await LoginPage.goToLogin()
+  })
 
-        const emailInput = await $('input[data-qa="login-email"]');
-        const passwordInput = await $('input[data-qa="login-password"]');
-        const loginButton = await $('button[data-qa="login-button"]');
+  it('should show error message when logging in with invalid credentials', async () => {
+    await expect(browser).toHaveUrl('https://automationexercise.com/login')
 
-        await emailInput.setValue('invalid_user_test@example.com');
-        await passwordInput.setValue('WrongPassword123');
-        await loginButton.click();
+    await LoginPage.login('invalid_user_test@example.com', 'WrongPassword123')
 
-        const errorMessage = await $('//form[@action="/login"]//p[contains(text(), "incorrect")]');
-        await expect(errorMessage).toBeDisplayed();
-    });
-});
+    await expect(LoginPage.errorMessage).toBeDisplayed()
+  })
+})

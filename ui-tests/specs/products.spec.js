@@ -1,30 +1,24 @@
-﻿describe('Products page (https://automationexercise.com/products)', () => {
-    beforeEach(async () => {
-        await browser.maximizeWindow();
-        await browser.url('/');
-        const productsLink = await $('//header//a[@href="/products"]');
-        await productsLink.click();
-    });
+﻿const ProductsPage = require('../pages/ProductsPage')
 
-    it('should open Products page and verify ALL PRODUCTS heading', async () => {
-        await expect(browser).toHaveUrl('https://automationexercise.com/products');
+describe('Products page (https://automationexercise.com/products)', () => {
+  beforeEach(async () => {
+    await browser.maximizeWindow()
+    await ProductsPage.open('/')
+    await ProductsPage.goToProducts()
+  })
 
-        const pageTitle = await $('h2.title.text-center');
-        await expect(pageTitle).toBeDisplayed();
-        await expect(pageTitle).toHaveText('ALL PRODUCTS');
-    });
+  it('should open Products page and verify ALL PRODUCTS heading', async () => {
+    await expect(browser).toHaveUrl('https://automationexercise.com/products')
 
-    it('should search for a product and display matching results', async () => {
-        const searchInput = await $('#search_product');
-        const searchButton = await $('#submit_search');
+    await expect(ProductsPage.pageTitle).toBeDisplayed()
+    await expect(ProductsPage.pageTitle).toHaveText('ALL PRODUCTS')
+  })
 
-        await searchInput.setValue('Tshirt');
-        await searchButton.click();
+  it('should search for a product and display matching results', async () => {
+    await ProductsPage.searchProduct('Tshirt')
 
-        const searchedTitle = await $('//h2[contains(@class, "title") and contains(text(), "Searched Products")]');
-        await expect(searchedTitle).toBeDisplayed();
+    await expect(ProductsPage.searchedProductsTitle).toBeDisplayed()
 
-        const productCards = await $$('.features_items .product-image-wrapper');
-        await expect(productCards.length).toBeGreaterThan(0);
-    });
-});
+    await expect(ProductsPage.productCards).toBeElementsArrayOfSize({ gte: 1 })
+  })
+})

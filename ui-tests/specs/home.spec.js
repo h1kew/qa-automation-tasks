@@ -1,17 +1,16 @@
-﻿describe('Home page (https://automationexercise.com/)', () => {
-    beforeEach(async () => {
-        await browser.maximizeWindow();
-        await browser.url('/');
-    });
+﻿const HomePage = require('../pages/HomePage')
 
-    it('should display logo and main navigation menu on Home page', async () => {
-        await expect(browser).toHaveUrl('https://automationexercise.com/');
-        await expect(browser).toHaveTitle(/Automation Exercise/);
+describe('Home page (https://automationexercise.com/)', () => {
+  beforeEach(async () => {
+    await browser.maximizeWindow()
+    await HomePage.open('/')
+  })
 
-        const logo = await $('.logo img');
-        await expect(logo).toBeDisplayed();
+  it('should display logo and main navigation menu on Home page', async () => {
+    await expect(browser).toHaveUrl('https://automationexercise.com/')
+    await expect(browser).toHaveTitle(/Automation Exercise/)
 
-        const navMenu = await $('ul.navbar-nav');
-        await expect(navMenu).toBeDisplayed();
-    });
-});
+    await expect(HomePage.logo).toBeDisplayed()
+    await expect(HomePage.navMenu).toBeDisplayed()
+  })
+})
