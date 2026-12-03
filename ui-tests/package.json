@@ -1,0 +1,28 @@
+{
+  "name": "ui-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "wdio run ./src/configs/wdio.conf.js",
+    "wdio": "wdio run ./src/configs/wdio.conf.js",
+    "test:smoke": "wdio run ./src/configs/wdio.conf.js --cucumberOpts.tags=\"@smoke\"",
+    "test:regression": "wdio run ./src/configs/wdio.conf.js --cucumberOpts.tags=\"@regression\"",
+    "test:login": "wdio run ./src/configs/wdio.conf.js --cucumberOpts.tags=\"@login\"",
+    "test:no-login": "wdio run ./src/configs/wdio.conf.js --cucumberOpts.tags=\"@storefront and not @login\"",
+    "test:search-or-cart": "wdio run ./src/configs/wdio.conf.js --cucumberOpts.tags=\"@search or @cart\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@wdio/allure-reporter": "^10.2.0",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/cucumber-framework": "^10.2.0",
+    "@wdio/junit-reporter": "^9.32.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "chai": "^6.3.0",
+    "geckodriver": "^8.0.0"
+  }
+}
