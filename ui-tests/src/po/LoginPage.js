@@ -19,6 +19,7 @@ class LoginPage extends BasePage {
     await this.emailInput.setValue(email)
     await this.passwordInput.setValue(password)
     await this.clickElement(this.loginButton)
+    await this.errorMessage.waitForDisplayed({ timeout: 5000 })
   }
 }
 
